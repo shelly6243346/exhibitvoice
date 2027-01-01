@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="logoTitle">
+  <title id="logoTitle">ExhibitVoice</title>
+  <rect width="64" height="64" rx="14" fill="#1B2A4A"/>
+  <rect x="10" y="12" width="28" height="36" rx="3" fill="none" stroke="#E8D7B8" stroke-width="2.4"/>
+  <path d="M16 40c4-10 8-10 12 0" fill="none" stroke="#C45C26" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="22" cy="24" r="3.2" fill="#C45C26"/>
+  <path d="M42 22c4 2.4 4 17.6 0 20" fill="none" stroke="#F4EFE4" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M47 18c6.2 3.6 6.2 24.8 0 28.4" fill="none" stroke="#E8D7B8" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M52 14c8.2 4.8 8.2 31.2 0 36" fill="none" stroke="#C45C26" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

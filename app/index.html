@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ExhibitVoice Studio</title>
+  <meta name="description" content="ExhibitVoice studio: edit sample museum exhibits, draft narration, build tours, and preview a visitor audio guide.">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/brand.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="app-body">
+  <a class="skip-link" href="#main">Skip to studio content</a>
+  <div class="app-shell" id="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">
+        <img src="../assets/logo.svg" alt="">
+        ExhibitVoice
+      </a>
+      <p class="help" style="color:#d9cfc0;margin:0 8px;">Studio for curators. Sample museum data is labeled throughout.</p>
+      <nav class="sidebar-nav" aria-label="Studio">
+        <a href="#/overview" data-nav="overview">Overview</a>
+        <a href="#/exhibits" data-nav="exhibits">Exhibits</a>
+        <a href="#/scripts" data-nav="scripts">Script studio</a>
+        <a href="#/tours" data-nav="tours">Tours</a>
+        <a href="#/preview" data-nav="preview">Visitor preview</a>
+        <a href="#/placards" data-nav="placards">Placards</a>
+        <a href="#/feedback" data-nav="feedback">Feedback</a>
+        <a href="#/settings" data-nav="settings">Settings</a>
+      </nav>
+      <div class="sidebar-foot">
+        <a href="../index.html">Back to landing page</a>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <button class="btn btn-ghost btn-small menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="sidebar">Menu</button>
+        <h1 id="view-title">Overview</h1>
+        <a class="btn btn-copper btn-small" href="#/preview">Preview a tour</a>
+      </header>
+      <main class="content" id="main"></main>
+    </div>
+  </div>
+  <div class="toast-stack" id="toasts" aria-live="polite"></div>
+  <div id="modal-root"></div>
+
+  <script src="js/sample-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/scripts.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/qa.js"></script>
+  <script src="js/qr.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
