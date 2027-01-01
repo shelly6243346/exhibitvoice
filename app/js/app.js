@@ -145,35 +145,50 @@
     var review = state.exhibits.filter(function (item) { return item.status === "review"; });
     var approved = state.exhibits.filter(function (item) { return item.status === "approved"; });
     var html = sampleBanner();
+    html += '<section class="overview-welcome"><div><p class="overview-kicker">' + escapeHtml(state.museum.name) + '</p><h2>Stories worth stopping for.</h2><p>Prepare your collection, shape a tour, and hear it the way your visitors will.</p></div><div class="row-actions"><a class="btn overview-primary" href="#/exhibits">Manage collection</a><a class="btn overview-secondary" href="#/tours">Build a tour</a></div></section>';
     html += '<div class="stats">';
-    html += '<div class="stat"><span>Exhibits</span><strong>' + state.exhibits.length + "</strong></div>";
-    html += '<div class="stat"><span>Tours</span><strong>' + state.tours.length + "</strong></div>";
-    html += '<div class="stat"><span>Approved</span><strong>' + approved.length + "</strong></div>";
-    html += '<div class="stat"><span>Review queue</span><strong>' + review.length + "</strong></div>";
+    html += '<div class="stat"><span>Exhibits</span><strong>' + state.exhibits.length + '</strong><small>In your collection</small></div>';
+    html += '<div class="stat"><span>Tours</span><strong>' + state.tours.length + '</strong><small>Self-guided routes</small></div>';
+    html += '<div class="stat"><span>Approved</span><strong>' + approved.length + '</strong><small>Ready for visitors</small></div>';
+    html += '<div class="stat"><span>Review queue</span><strong>' + review.length + '</strong><small>Awaiting curator review</small></div>';
     html += "</div>";
-    html += '<section class="panel"><h2>Review queue</h2>';
+    html += '<div class="overview-columns"><div>';
+    html += '<section class="panel"><div class="panel-heading"><h2>Your tours</h2><a href="#/tours">View all</a></div>';
+    if (!state.tours.length) html += '<div class="empty">No tours yet. Build a tour to get started.</div>';
+    state.tours.slice(0, 4).forEach(function (tour) {
+      var first = exhibitById(tour.stopIds[0]);
+      html += '<a class="overview-tour" href="#/preview/' + encodeURIComponent(tour.id) + '">';
+      html += '<span class="overview-thumb" aria-hidden="true">' + (first ? artworkHtml(first) : "") + '</span>';
+      html += '<span class="overview-tour-text"><strong>' + escapeHtml(tour.title) + '</strong><small>' + tour.stopIds.length + ' stops · ' + escapeHtml(tourDuration(tour)) + ' · ' + escapeHtml(audienceLabel(tour.audience)) + '</small></span><span class="overview-tour-go">Preview →</span></a>';
+    });
+    html += '</section>';
+    html += '<section class="panel"><div class="panel-heading"><h2>Review queue</h2><a href="#/scripts">Open script studio</a></div>';
     if (!review.length) {
       html += '<div class="empty">No exhibits are waiting for review.</div>';
     } else {
       html += '<ul class="activity">';
       review.forEach(function (item) {
-        html += "<li><a href=\"#/exhibits\">" + escapeHtml(item.title) + "</a> · " + escapeHtml(item.location) + "</li>";
+        html += '<li class="review-item"><span><a href="#/exhibits">' + escapeHtml(item.title) + '</a><small>' + escapeHtml(item.location) + '</small></span>' + statusBadge(item.status) + '</li>';
       });
       html += "</ul>";
     }
-    html += "</section>";
-    html += '<section class="panel"><h2>Recent activity</h2>';
+    html += "</section></div>";
+    html += '<section class="panel recent-panel"><h2>Recent activity</h2>';
     if (!state.activity.length) {
       html += '<div class="empty">No activity yet. Create an exhibit or save a tour to start the log.</div>';
     } else {
-      html += '<ul class="activity">';
+      html += '<ul class="activity timeline">';
       state.activity.slice(0, 8).forEach(function (item) {
-        html += "<li>" + escapeHtml(item.text) + ' <span class="muted">' + escapeHtml(new Date(item.at).toLocaleString()) + "</span></li>";
+        html += "<li>" + escapeHtml(item.text) + ' <span class="muted activity-date">' + escapeHtml(new Date(item.at).toLocaleString(undefined, { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" })) + "</span></li>";
       });
       html += "</ul>";
     }
-    html += "</section>";
+    html += "</section></div>";
     $("main").innerHTML = html;
+  }
+
+  function audienceLabel(value) {
+    return ({ general: "General visitors", family: "Families and children", indepth: "In-depth" })[value] || value || "General visitors";
   }
 
   function filteredExhibits() {
@@ -340,7 +355,7 @@
       state.tours.forEach(function (tour) {
         html += '<section class="panel"><h2>' + escapeHtml(tour.title) + "</h2>";
         html += "<p>" + escapeHtml(tour.summary || "") + "</p>";
-        html += "<p>Audience: " + escapeHtml(tour.audience) + " · Stops: " + tour.stopIds.length + " · Total duration: " + escapeHtml(tourDuration(tour)) + "</p>";
+        html += "<p>Audience: " + escapeHtml(audienceLabel(tour.audience)) + " · Stops: " + tour.stopIds.length + " · Total duration: " + escapeHtml(tourDuration(tour)) + "</p>";
         html += '<div class="stop-list">';
         if (!tour.stopIds.length) html += '<div class="empty">This tour has no stops yet.</div>';
         tour.stopIds.forEach(function (id, index) {
@@ -493,7 +508,7 @@
       html += "</div>";
     } else {
       html += sampleBanner();
-      html += '<div class="preview-layout"><div>';
+      html += '<div class="preview-layout"><div class="panel preview-controls"><h2>Preview settings</h2>';
       html += '<div class="field"><label for="preview-tour">Tour</label><select id="preview-tour">';
       state.tours.forEach(function (item) {
         html += '<option value="' + escapeHtml(item.id) + '">' + escapeHtml(item.title) + "</option>";
